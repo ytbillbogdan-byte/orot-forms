@@ -1,0 +1,117 @@
+/* Форма платежу OROT у Telegram. Напрям «касова книга»: поверхні — з теми Telegram,
+   сливовий — лише дія й вибір, тонка золота лінія — лише під сумою. */
+:root {
+  --bg: var(--tg-theme-bg-color, #fbf9f6);
+  --surface: var(--tg-theme-secondary-bg-color, #f2eee8);
+  --text: var(--tg-theme-text-color, #22201d);
+  --muted: var(--tg-theme-hint-color, #8a847b);
+  --line: color-mix(in srgb, var(--text) 12%, transparent);
+  --plum: #5b2a4e;
+  --plum-ink: #fff;
+  --gold: #b8975a;
+  --danger: #b3362c;
+  --r-control: 10px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  color-scheme: light dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 15px/1.4 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+main { padding: 16px 16px 24px; max-width: 520px; margin: 0 auto; }
+
+.head { margin-bottom: 20px; }
+h1 { font: 400 22px/1.25 Georgia, "Times New Roman", serif; margin: 0 0 4px; }
+.sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+.field { margin-bottom: 16px; }
+.field label, .label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--r-control); padding: 10px 12px;
+  outline: none; transition: border-color .15s var(--ease);
+}
+input:focus, select:focus, textarea:focus { border-color: var(--plum); }
+textarea { resize: vertical; min-height: 72px; }
+.hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.err { margin: 6px 0 0; font-size: 13px; color: var(--danger); min-height: 0; }
+.err:empty { display: none; }
+.field.bad input, .field.bad .amount { border-color: var(--danger); }
+
+/* Пошук у списку (контрагент, категорія) */
+.pick { position: relative; }
+.pick input { padding-right: 36px; }
+.clear {
+  position: absolute; right: 4px; top: 6px;
+  width: 32px; height: 32px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer;
+}
+.menu {
+  list-style: none; margin: 4px 0 0; padding: 4px 0; max-height: 264px; overflow-y: auto;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-control);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .08);
+}
+.menu li { padding: 10px 12px; cursor: pointer; }
+.menu li.sub { padding-left: 28px; }
+.menu li.group { color: var(--muted); font-size: 12px; padding-top: 8px; padding-bottom: 4px; cursor: default; }
+.menu li[aria-selected="true"], .menu li:hover:not(.group) { background: var(--surface); }
+.menu li .n { color: var(--muted); }
+.menu .empty { color: var(--muted); cursor: default; }
+
+/* Сума — як запис у касовій книзі */
+.amount {
+  display: flex; align-items: flex-end; gap: 12px;
+  border-bottom: 1px solid var(--gold); padding-bottom: 6px;
+}
+.amount input {
+  flex: 1; min-width: 0; border: 0; background: none; padding: 0;
+  font: 400 32px/1.15 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums;
+}
+.seg { display: flex; border: 1px solid var(--line); border-radius: var(--r-control); overflow: hidden; flex: none; }
+.seg button {
+  border: 0; background: none; color: var(--text); font: inherit; font-size: 14px;
+  padding: 6px 12px; min-width: 44px; cursor: pointer; transition: background-color .15s var(--ease);
+}
+.seg button[aria-checked="true"] { background: var(--plum); color: var(--plum-ink); }
+
+/* Тип: дві картки з підписами */
+.kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kind {
+  display: flex; flex-direction: column; justify-content: flex-start;
+  text-align: left; font: inherit; color: var(--text); background: var(--bg); cursor: pointer;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  transition: border-color .15s var(--ease);
+}
+.kind b { display: block; font-weight: 500; margin-bottom: 4px; }
+.kind span { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.kind[aria-checked="true"] { border: 1.5px solid var(--plum); padding: 9.5px 11.5px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Способи оплати */
+.checks { display: flex; flex-direction: column; gap: 4px; }
+.field .check { display: flex; align-items: center; gap: 10px; padding: 8px 0; margin: 0; cursor: pointer; color: var(--text); font-size: 15px; }
+.check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.box {
+  width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--muted); flex: none;
+  display: grid; place-items: center; transition: background-color .15s var(--ease), border-color .15s var(--ease);
+}
+.check input:checked + .box { background: var(--plum); border-color: var(--plum); }
+.check input:checked + .box::after {
+  content: ""; width: 10px; height: 5px; border: 2px solid var(--plum-ink); border-top: 0; border-right: 0;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.check input:focus-visible + .box { outline: 2px solid var(--plum); outline-offset: 2px; }
+
+/* Кнопка для перегляду поза Telegram (у Telegram — MainButton) */
+.send {
+  width: 100%; margin-top: 8px; padding: 14px; border: 0; border-radius: 12px;
+  background: var(--plum); color: var(--plum-ink); font: inherit; font-weight: 500; cursor: pointer;
+}
+.send:active { transform: scale(.98); }
+body.in-tg .send { display: none; }
+
+.broken { padding: 24px 16px; color: var(--muted); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

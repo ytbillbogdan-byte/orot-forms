@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>OROT · платіж</title>
+<link rel="stylesheet" href="form.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<main id="app" hidden>
+  <header class="head">
+    <h1 id="h-title"></h1>
+    <p id="h-sub" class="sub"></p>
+  </header>
+
+  <form id="form" novalidate autocomplete="off">
+    <div class="field" data-f="title">
+      <label for="title" data-t="title"></label>
+      <input id="title" maxlength="120" enterkeyhint="next">
+      <p class="err"></p>
+    </div>
+
+    <div class="field" data-f="cp">
+      <label for="cp" data-t="cp"></label>
+      <div class="pick">
+        <input id="cp" data-t-ph="cp_ph" enterkeyhint="next">
+        <button type="button" class="clear" data-clear="cp" aria-label="×" hidden>×</button>
+        <ul class="menu" role="listbox" hidden></ul>
+      </div>
+      <p class="hint" data-t="cp_hint"></p>
+    </div>
+
+    <div class="field" data-f="cat">
+      <label for="cat" data-t="cat"></label>
+      <div class="pick">
+        <input id="cat" data-t-ph="cat_ph" enterkeyhint="next">
+        <button type="button" class="clear" data-clear="cat" aria-label="×" hidden>×</button>
+        <ul class="menu" role="listbox" hidden></ul>
+      </div>
+      <p class="err"></p>
+    </div>
+
+    <div class="field" data-f="dept">
+      <label for="dept" data-t="dept"></label>
+      <select id="dept"></select>
+    </div>
+
+    <div class="field" data-f="amount">
+      <label for="amount" data-t="amount"></label>
+      <div class="amount">
+        <input id="amount" inputmode="decimal" placeholder="0">
+        <div class="seg" role="radiogroup" id="cur">
+          <button type="button" data-cur="UAH">грн</button>
+          <button type="button" data-cur="USD">$</button>
+          <button type="button" data-cur="EUR">€</button>
+        </div>
+      </div>
+      <p class="err"></p>
+    </div>
+
+    <div class="field" data-f="kind">
+      <span class="label" data-t="kind"></span>
+      <div class="kinds" role="radiogroup">
+        <button type="button" class="kind" data-kind="once"><b data-t="once"></b><span data-t="once_cap"></span></button>
+        <button type="button" class="kind" data-kind="debt"><b data-t="debt"></b><span data-t="debt_cap"></span></button>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="field" data-f="from">
+        <label for="from" data-t="from"></label>
+        <input id="from" type="date">
+        <p class="err"></p>
+      </div>
+      <div class="field" data-f="to">
+        <label for="to" id="to-label"></label>
+        <input id="to" type="date">
+        <p class="err"></p>
+      </div>
+    </div>
+
+    <div class="field" data-f="methods">
+      <span class="label" data-t="methods"></span>
+      <div class="checks">
+        <label class="check"><input type="checkbox" value="cash"><span class="box"></span><span data-t="m_cash"></span></label>
+        <label class="check"><input type="checkbox" value="card"><span class="box"></span><span data-t="m_card"></span></label>
+        <label class="check"><input type="checkbox" value="account"><span class="box"></span><span data-t="m_account"></span></label>
+      </div>
+      <p class="err"></p>
+    </div>
+
+    <div class="field" data-f="note">
+      <label for="note" data-t="note"></label>
+      <textarea id="note" maxlength="500" rows="3"></textarea>
+    </div>
+
+    <button type="submit" id="send" class="send" data-t="send"></button>
+  </form>
+</main>
+<p id="broken" class="broken" hidden></p>
+<script src="form.js"></script>
+</body>
+</html>
