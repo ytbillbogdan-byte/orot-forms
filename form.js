@@ -64,7 +64,9 @@
     /* усередині Promise: будь-який збій розбору (старий iPhone без DecompressionStream, зіпсоване посилання)
        стає .catch → повідомлення «форма не відкрилась», а не порожня сторінка */
     return new Promise(function (resolve) {
-      var code = decodeURIComponent((location.hash || "").slice(1)).split("&tgWebApp")[0];
+      /* дані в ?d=… (Telegram Desktop замінює фрагмент #… своїми даними); #… — для старих посилань */
+      var code = new URLSearchParams(location.search).get("d") ||
+                 decodeURIComponent((location.hash || "").slice(1)).split("&tgWebApp")[0];
       var kind = code.charAt(0), bytes = b64bytes(code.slice(1));
       if (kind === "j") return resolve(JSON.parse(new TextDecoder().decode(bytes)));
       if (kind !== "z") throw new Error("no data");
